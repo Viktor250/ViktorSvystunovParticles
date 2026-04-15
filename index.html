@@ -26,9 +26,6 @@ const ctx = canvas.getContext("2d");
 let particles = [];
 let gravityEnabled = false;
 
-// =====================
-// RESIZE
-// =====================
 function resizeCanvas() {
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
@@ -36,16 +33,10 @@ function resizeCanvas() {
 resizeCanvas();
 window.addEventListener("resize", resizeCanvas);
 
-// =====================
-// RANDOM COLOR
-// =====================
 function randomColor() {
     return `hsl(${Math.random() * 360}, 100%, 60%)`;
 }
 
-// =====================
-// PARTICLE CLASS
-// =====================
 class Particle {
     constructor(x, y, vx, vy, size, color) {
         this.x = x;
@@ -64,7 +55,6 @@ class Particle {
         this.x += this.vx;
         this.y += this.vy;
 
-        // плавне затухання
         this.vx *= 0.99;
         this.vy *= 0.99;
     }
@@ -77,9 +67,6 @@ class Particle {
     }
 }
 
-// =====================
-// ВЗАЄМОДІЯ ЧАСТИНОК
-// =====================
 function interactParticles() {
     for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
@@ -101,9 +88,6 @@ function interactParticles() {
     }
 }
 
-// =====================
-// СТВОРЕННЯ ВИБУХУ
-// =====================
 function createExplosion(x, y) {
     const count = 30;
 
@@ -122,9 +106,6 @@ function createExplosion(x, y) {
     }
 }
 
-// =====================
-// КЛІК ПО CANVAS
-// =====================
 canvas.addEventListener("click", (e) => {
     const rect = canvas.getBoundingClientRect();
 
@@ -134,18 +115,12 @@ canvas.addEventListener("click", (e) => {
     createExplosion(x, y);
 });
 
-// =====================
-// ГРАВІТАЦІЯ (G)
-// =====================
 window.addEventListener("keydown", (e) => {
     if (e.key.toLowerCase() === "g") {
         gravityEnabled = !gravityEnabled;
     }
 });
 
-// =====================
-// АНІМАЦІЯ
-// =====================
 function animate() {
     ctx.fillStyle = "rgba(0, 0, 0, 0.2)";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -156,8 +131,7 @@ function animate() {
         p.update();
         p.draw();
     });
-
-    // очищення частинок поза екраном
+    
     particles = particles.filter(p =>
         p.x > -50 &&
         p.x < canvas.width + 50 &&
